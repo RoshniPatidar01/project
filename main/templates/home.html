@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Company</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f5f7fb;
+        }
+        .navbar-brand {
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #0d6efd, #6610f2);
+            color: #fff;
+        }
+        .hero-section h1 {
+            font-weight: 700;
+        }
+        .section-title {
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .card {
+            border: none;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+        }
+        .card-img-top {
+            height: 180px;
+            object-fit: cover;
+        }
+        .badge-tag {
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+        .form-section {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            padding: 24px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#">My Company</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section py-5">
+  <div class="container text-center">
+   
+    <h1 class="mb-3">We Build Modern Web Solutions</h1>
+    <p class="lead mb-4">Projects from admin, happy clients, contact form, and newsletter – all managed from a single backend.</p>
+    <a href="#contact" class="btn btn-light btn-lg me-2">Get in Touch</a>
+    <a href="#projects" class="btn btn-outline-light btn-lg">View Projects</a>
+  </div>
+</section>
+
+<!-- Our Projects -->
+<section class="py-5" id="projects">
+  <div class="container">
+    <h2 class="mb-4 text-center section-title">Our Projects</h2>
+    <p class="text-center text-muted mb-5">Some of the solutions delivered using modern web technologies.</p>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      {% for p in projects %}
+      <div class="col">
+        <div class="card h-100">
+          {% if p.image %}
+          <img src="{{ p.image.url }}" class="card-img-top" alt="{{ p.name }}">
+          {% endif %}
+          <div class="card-body">
+            <span class="badge bg-primary-subtle text-primary badge-tag mb-2">PROJECT</span>
+            <h5 class="card-title">{{ p.name }}</h5>
+            <p class="card-text small text-muted">{{ p.description }}</p>
+          </div>
+          <div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center">
+            <button class="btn btn-outline-primary btn-sm" type="button">Read More</button>
+            <small class="text-muted">Full Stack</small>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-center">No projects found.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Happy Clients -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="mb-4 text-center section-title">Happy Clients</h2>
+    <p class="text-center text-muted mb-5">Feedback from clients who trusted our web solutions.</p>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      {% for c in clients %}
+      <div class="col">
+        <div class="card h-100">
+          {% if c.image %}
+          <img src="{{ c.image.url }}" class="card-img-top" alt="{{ c.name }}">
+          {% endif %}
+          <div class="card-body">
+            <span class="badge bg-success-subtle text-success badge-tag mb-2">CLIENT</span>
+            <p class="card-text small text-muted">“{{ c.description }}”</p>
+            <h5 class="card-title mt-2">{{ c.name }}</h5>
+            <p class="text-muted mb-0">{{ c.designation }}</p>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-center">No clients found.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Contact + Newsletter -->
+<section class="py-5" id="contact">
+  <div class="container">
+    <div class="row g-4">
+      <!-- Contact Form -->
+      <div class="col-md-6">
+        <div class="form-section">
+          <h2 class="mb-3 section-title">Contact Form</h2>
+          <p class="text-muted mb-4">Share your details and our team will connect with you regarding projects or services.</p>
+          <form method="POST" action="{% url 'contact_submit' %}">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label class="form-label">Full Name</label>
+              <input type="text" name="full_name" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email Address</label>
+              <input type="email" name="email" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Mobile Number</label>
+              <input type="text" name="mobile" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">City</label>
+              <input type="text" name="city" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Submit</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="col-md-6">
+        <div class="form-section">
+          <h2 class="mb-3 section-title">Newsletter Subscription</h2>
+          <p class="text-muted mb-4">Stay updated with our latest projects, case studies, and features.</p>
+          <form method="POST" action="{% url 'newsletter_subscribe' %}">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label class="form-label">Email Address</label>
+              <input type="email" name="email" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-outline-primary w-100">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-3">
+  <p class="mb-0">&copy; 2025 My Company. All rights reserved.</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
